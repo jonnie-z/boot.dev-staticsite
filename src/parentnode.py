@@ -29,3 +29,10 @@ class ParentNode(HtmlNode):
         output += f'</{self.tag.value}>'
 
         return output
+
+    def __eq__(self, other):
+        return (
+            self.tag == other.tag
+            and self.children == other.children
+            and self.props == other.props
+        )

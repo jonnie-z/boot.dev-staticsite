@@ -24,3 +24,10 @@ class LeafNode(HtmlNode):
         output += f'>{self.value}</{self.tag.value}>'
 
         return output
+
+    def __eq__(self, other):
+        return (
+            self.tag == other.tag
+            and self.value == other.value
+            and self.props == other.props
+        )

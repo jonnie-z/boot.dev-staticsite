@@ -8,6 +8,8 @@ class TagType(Enum):
     DIV = 'div'
     BOLD = 'b'
     ITALIC = 'i'
+    CODE = 'code'
+    IMG = 'img'
 
 
 class HtmlNode():
@@ -38,7 +40,10 @@ class HtmlNode():
 
     def __eq__(self, other):
         return (
-            self.tag == other.tag
+            self.tag == other.tag,
+            self.value == other.value,
+            self.children == other.children,
+            self.props == other.props
         )
 
     def __repr__(self):
