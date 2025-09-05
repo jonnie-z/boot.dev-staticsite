@@ -8,7 +8,9 @@ from markdowntohtml import markdown_to_html_node, extract_title
 TEMPLATE_FILE = './template.html'
 
 
-def generate_page(from_file: str, template_path: str, dest_file: str):
+def generate_page(
+        from_file: str, template_path: str, dest_file: str, basepath: str
+):
     print(
         f'Generating page from {from_file} to'
         f'{dest_file} using {template_path}'
@@ -31,13 +33,17 @@ def generate_page(from_file: str, template_path: str, dest_file: str):
 
     html_page = re.sub('{{ Title }}', title, template)
     html_page = re.sub('{{ Content }}', markdown_html, html_page)
+    html_page = re.sub('href="/', f'href="{basepath}', html_page)
+    html_page = re.sub('src="/', f'src="{basepath}', html_page)
+
     dest_path.parent.mkdir(parents=True, exist_ok=True)
 
     with open(dest_path, 'w') as file:
         file.write(html_page)
 
 
-def generate_page_recursive(entry_path: str):
+def generate_page_recursive(entry_path: str, basepath: str):
+    replacement = 'public' if basepath == '/' else 'docs'
     files_to_generate = []
 
     for root, dirs, files in os.walk(entry_path):
@@ -46,6 +52,6 @@ def generate_page_recursive(entry_path: str):
                 files_to_generate.append(os.path.join(root, file))
 
     for file in files_to_generate:
-        dest_file = file.replace('content', 'public').replace('.md', '.html')
+        dest_file = file.replace('content', replacement).replace('.md', '.html')
 
-        generate_page(file, TEMPLATE_FILE, dest_file)
+        generate_page(file, TEMPLATE_FILE, dest_file, basepath)
