@@ -52,6 +52,7 @@ def generate_page_recursive(entry_path: str, basepath: str):
                 files_to_generate.append(os.path.join(root, file))
 
     for file in files_to_generate:
-        dest_file = file.replace('content', replacement).replace('.md', '.html')
+        dest_file = file.replace('content', replacement)
+        dest_file = dest_file.replace('.md', '.html')
 
         generate_page(file, TEMPLATE_FILE, dest_file, basepath)

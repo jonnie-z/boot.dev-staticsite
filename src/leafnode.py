@@ -21,7 +21,11 @@ class LeafNode(HtmlNode):
 
         output += self.props_to_html()
 
-        output += f'>{self.value}</{self.tag.value}>'
+        output += ' /' if self.tag == TagType.IMG else ''
+
+        output += f'>{self.value}'
+
+        output += f'</{self.tag.value}>' if self.tag != TagType.IMG else ''
 
         return output
 
