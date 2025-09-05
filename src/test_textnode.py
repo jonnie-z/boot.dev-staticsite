@@ -27,7 +27,7 @@ class TestTextNode(unittest.TestCase):
         self.assertRaises(ValueError, text_node.to_html_node)
 
     def test_plain_to_html_node(self):
-        text_node = TextNode(text='Test text', text_type=TextType.PLAIN)
+        text_node = TextNode(text='Test text', text_type=TextType.TEXT)
         expected = LeafNode(value='Test text')
 
         actual = text_node.to_html_node()
@@ -64,7 +64,7 @@ class TestTextNode(unittest.TestCase):
             url='https://www.cnn.com'
         )
         expected = LeafNode(tag=TagType.A, value='Test text', props={
-                            'href': 'https://www.cnn.com'})
+                            'href': 'https://www.cnn.com', })
 
         actual = text_node.to_html_node()
 
@@ -75,7 +75,7 @@ class TestTextNode(unittest.TestCase):
             text='test', text_type=TextType.IMAGE, url='img/png.jpeg'
         )
         expected = LeafNode(tag=TagType.IMG, value='', props={
-                            'url': 'img/png.jpeg', 'alt': 'test'})
+                            'src': 'img/png.jpeg', 'alt': 'test', })
 
         actual = text_node.to_html_node()
 

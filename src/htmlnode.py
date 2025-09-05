@@ -2,14 +2,23 @@ from enum import Enum
 
 
 class TagType(Enum):
-    P = 'p'
     A = 'a'
-    H1 = 'h1'
-    DIV = 'div'
     BOLD = 'b'
-    ITALIC = 'i'
     CODE = 'code'
+    DIV = 'div'
+    H1 = 'h1'
+    H2 = 'h2'
+    H3 = 'h3'
+    H4 = 'h4'
+    H5 = 'h5'
+    H6 = 'h6'
     IMG = 'img'
+    ITALIC = 'i'
+    LI = 'li'
+    OL = 'ol'
+    P = 'p'
+    PRE = 'pre'
+    UL = 'ul'
 
 
 class HtmlNode():
@@ -67,34 +76,37 @@ class HtmlNode():
                 output += ' -> Children:\n'
 
                 for child in self.children:
-                    child_str = []
-                    child_str.append(f'    -> {child.__class__.__name__}(\n')
-
-                    if child.tag is not None:
-                        child_str.append(f'        tag={child.tag.value},\n')
-                    else:
-                        child_str.append('        No Tag,\n')
-
-                    if hasattr(child, 'value') and child.value is not None:
-                        child_str.append(f'        value={child.value},\n')
-                    else:
-                        child_str.append('        No Value,\n')
-
-                    if (hasattr(child, 'children')
-                            and child.children is not None):
+                    if isinstance(child, HtmlNode):
+                        child_str = []
                         child_str.append(
-                            f'        children={len(child.children)},\n')
-                    else:
-                        child_str.append('        No Children,\n')
+                            f'    -> {child.__class__.__name__}(\n')
 
-                    if child.props is not None:
-                        child_str.append(f'        props={child.props},\n')
-                    else:
-                        child_str.append('        No Props,\n')
+                        if child.tag is not None:
+                            child_str.append(
+                                f'        tag={child.tag.value},\n')
+                        else:
+                            child_str.append('        No Tag,\n')
 
-                    child_str.append('    )\n')
+                        if hasattr(child, 'value') and child.value is not None:
+                            child_str.append(f'        value={child.value},\n')
+                        else:
+                            child_str.append('        No Value,\n')
 
-                    output += "".join(child_str)
+                        if (hasattr(child, 'children')
+                                and child.children is not None):
+                            child_str.append(
+                                f'        children={len(child.children)},\n')
+                        else:
+                            child_str.append('        No Children,\n')
+
+                        if child.props is not None:
+                            child_str.append(f'        props={child.props},\n')
+                        else:
+                            child_str.append('        No Props,\n')
+
+                        child_str.append('    )\n')
+
+                        output += "".join(child_str)
 
         if self.props is None:
             output += ' -> No Props\n'

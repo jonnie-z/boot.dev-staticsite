@@ -17,7 +17,9 @@ class ParentNode(HtmlNode):
             raise ValueError('ParentNode must have a TagType.')
 
         if self.children is None:
-            raise ValueError('ParentNode must have Children.')
+            raise ValueError(
+                f'ParentNode must have Children. ({self.tag.value})'
+            )
 
         output = ''
 

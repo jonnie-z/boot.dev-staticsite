@@ -1,10 +1,16 @@
-from textnode import TextNode
-from textnode import TextType
+import shutil
+import os
+
+from generator import generate_page_recursive
+
 
 def main():
-    t_1 = TextNode('a', TextType.LINK, 'https://jdomain.jonniez.com')
-    t_2 = TextNode('a', TextType.LINK, 'https://jdomain.jonniez.com')
+    if os.path.isdir('./public'):
+        shutil.rmtree('./public')
 
-    print(t_1)
+    shutil.copytree('./static', './public')
+
+    generate_page_recursive('./content')
+
 
 main()

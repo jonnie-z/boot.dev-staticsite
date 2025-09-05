@@ -5,10 +5,10 @@ from leafnode import LeafNode
 
 
 class TextType(Enum):
-    PLAIN = 'plain text'
+    TEXT = 'plain text'
     BOLD = 'bold text'
     ITALIC = 'italic text'
-    CODE = 'code text'
+    CODE = 'code'
     LINK = 'link'
     IMAGE = 'image'
 
@@ -21,7 +21,7 @@ class TextNode():
 
     def to_html_node(self):
         match self.text_type:
-            case TextType.PLAIN:
+            case TextType.TEXT:
                 return LeafNode(value=self.text)
             case TextType.BOLD:
                 return LeafNode(tag=TagType.BOLD, value=self.text)
@@ -35,7 +35,7 @@ class TextNode():
                 )
             case TextType.IMAGE:
                 return LeafNode(tag=TagType.IMG, value='', props={
-                    'url': self.url,
+                    'src': self.url,
                     'alt': self.text,
                 })
             case _:
@@ -49,4 +49,5 @@ class TextNode():
         )
 
     def __repr__(self):
-        return f'TextNode({self.text}, {self.text_type.value}, {self.url})'
+        return f'TextNode(\'{self.text}\', ' \
+            f'{self.text_type.value}, \'{self.url})\''
